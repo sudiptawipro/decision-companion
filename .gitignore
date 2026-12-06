@@ -1,0 +1,16 @@
+# Private Gemini key: never commit
+decision-companion/config.local.js
+config.local.js
+.env
+*.pem
+*.crx
+
+# Large demo video pack lives next to the repo, not in it
+demo-video/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Options, collapsible cards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:380px;height:820px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;background:{{c.bg}};color:{{c.ink}}">
+<div style="display:flex;align-items:center;gap:2px;padding:12px 10px 10px 12px">
+<button onClick="{{toggleMenu}}" style="display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;border:0;background:transparent;padding:2px 6px;border-radius:10px;color:{{c.ink}}"><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">HEADOptions, collapsible cards</span><svg class="i" style="width:15px;height:15px;color:{{c.muted}}" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div style="flex:1"></div>
+<button aria-label="New decision" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.accText}}"><svg class="i" style="stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></button>
+<button aria-label="AI connected" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.muted}};position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path></svg><span style="position:absolute;right:5px;top:7px;width:8px;height:8px;border-radius:50%;background:{{c.ver}};box-shadow:0 0 0 2px {{c.bg}}"></span></button>
+<button onClick="{{toggle}}" aria-label="Switch theme" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.muted}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+<button aria-label="More" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.muted}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+</div>
+<nav style="margin:0 12px 4px;padding:3px;border-radius:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:{{c.sunk}}">
+<a href="OptionsCollapsed.dc.html" style="display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;background:{{c.card}};color:{{c.ink}};box-shadow:0 1px 2px rgba(0,0,0,.08)">Options<span style="font-size:11px;font-weight:600;padding:0 5px;border-radius:9px;background:{{c.accSoft}};color:{{c.accText}}">3</span></a>
+<a href="Compare.dc.html" style="display:flex;align-items:center;justify-content:center;height:32px;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none;color:{{c.muted}}">Compare</a>
+<a href="Decide.dc.html" style="display:flex;align-items:center;justify-content:center;height:32px;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none;color:{{c.muted}}">Decide</a>
+<a href="OptionsCollapsed.dc.html" style="display:flex;align-items:center;justify-content:center;height:32px;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none;color:{{c.muted}}">Priorities</a>
+</nav>
+<div style="flex:1;overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:8px;padding:2px 2px 2px">
+<span style="font-size:13px;color:{{c.muted}};flex:1">3 options · best match first</span>
+<a href="Compare.dc.html" style="height:30px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;font-size:13px;font-weight:600;text-decoration:none;background:{{c.accSoft}};color:{{c.accText}}">Compare 3</a>
+<button onClick="{{toggleAll}}" style="height:30px;padding:0 10px;border-radius:8px;border:0;background:transparent;font-size:13px;font-weight:500;color:{{c.accText}}">{{allLabel}}</button>
+</div>
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<div style="border-radius:14px;background:{{c.card}};border:1px solid {{o.border}};overflow:hidden">
+<button onClick="{{o.toggle}}" aria-expanded="{{o.open}}" style="width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:0;background:transparent;text-align:left;color:{{c.ink}}">
+<span style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;background:{{o.rankBg}};color:{{o.rankInk}}">{{o.rank}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{o.name}}</span>
+<span style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:17px;font-weight:500;font-variant-numeric:tabular-nums">{{o.price}}</span><span style="font-size:12px;color:{{c.muted}}">{{o.host}}</span></span>
+<sc-if value="{{o.hasBest}}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:{{c.verSoft}};color:{{c.ver}}">{{o.best}}</span></sc-if>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none">
+<span style="font-weight:600;font-variant-numeric:tabular-nums">{{o.score}}<span style="font-size:12px;font-weight:400;color:{{c.faint}}">/10</span></span>
+<svg class="i" style="width:16px;height:16px;color:{{c.faint}};transform:{{o.rot}}" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+</span>
+</button>
+<sc-if value="{{o.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 12px 12px 50px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{o.specs}}" as="s" hint-placeholder-count="4"><span style="font-size:13px;padding:2px 8px;border-radius:7px;background:{{c.sunk}}">{{s}}</span></sc-for>
+</div>
+<div style="border-radius:10px;border:1px solid {{c.line}}">
+<div style="font-size:12px;font-weight:600;color:{{c.muted}};padding:8px 10px 4px">Same model on other stores</div>
+<sc-for list="{{o.offers}}" as="f" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-top:1px solid {{c.line}};font-size:13px">
+<span style="flex:1">{{f.store}}</span><span style="font-weight:{{f.fw}};font-variant-numeric:tabular-nums;color:{{f.col}}">{{f.price}}</span><span style="font-size:12px;width:64px;text-align:right;color:{{f.tagCol}}">{{f.tag}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:6px">
+<button style="height:32px;padding:0 10px;border-radius:8px;font-size:13px;background:transparent;border:1px solid {{c.line}};color:{{c.ink}}">Open page</button>
+<button style="height:32px;padding:0 10px;border-radius:8px;font-size:13px;background:transparent;border:1px solid {{c.line}};color:{{c.ink}}">Edit</button>
+<div style="flex:1"></div>
+<button style="height:32px;padding:0 8px;border-radius:8px;font-size:13px;border:0;background:transparent;color:{{c.muted}}">Remove</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<p style="margin:4px 2px 0;font-size:12px;color:{{c.faint}}">Tap a card to open details and store prices. The green tag shows the lowest price found for that exact model.</p>
+</div>
+<div style="padding:10px 12px 12px;border-top:1px solid {{c.line}};background:{{c.bg}};display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:8px;min-width:0">
+<span style="font-size:12px;font-weight:600;color:{{c.muted}};flex:none">On this tab</span>
+<span style="font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Acer Aspire 7, i5-12450H, RTX 2050 · ₹61,990</span>
+<span style="font-size:12px;color:{{c.faint}};flex:none">amazon.in</span>
+</div>
+<div style="display:flex;gap:8px">
+<a href="PriceCheck.dc.html" style="flex:1;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;text-decoration:none;background:{{c.card}};border:1px solid {{c.line}};color:{{c.ink}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"></path><circle cx="7.5" cy="7.5" r=".5"></circle></svg>Find best price</a>
+<a href="OptionsCollapsed.dc.html" style="flex:1;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;text-decoration:none;background:{{c.acc}};color:{{c.accInk}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>Add to compare</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":380,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: "#FAF9F5", sunk: "#F2F0E8", card: "#FFFFFF", line: "#E5E1D6", ink: "#1F1E1B", muted: "#5F5B53", faint: "#736F66", acc: "#B85A3B", accInk: "#FFFFFF", accSoft: "#F6E7E0", accText: "#A14F33", ver: "#2F7A45", verSoft: "#E6F1E9", inf: "#94650F", ai: "#6A55A8", you: "#2C5E99" },
+      dark: { bg: "#262624", sunk: "#1E1D1B", card: "#30302D", line: "#43413C", ink: "#F1EFE8", muted: "#BDB8AC", faint: "#9C978B", acc: "#D97757", accInk: "#1B1A18", accSoft: "#3D2C24", accText: "#E89474", ver: "#86C596", verSoft: "#25352A", inf: "#DDB061", ai: "#B2A2E6", you: "#8DB3E3" }
+    };
+    const t = (this.state && this.state.theme) || this.props.theme || "light";
+    const c = P[t];
+    const open = (this.state && this.state.open) || { b: true };
+    const data = [
+      { id: "a", name: "Lenovo IdeaPad Slim 5, Core Ultra 5 125H, 16 GB", host: "croma.com", price: "₹68,990", best: "Lowest ₹66,490 at Vijay Sales", score: "7.8", specs: ["Ultra 5 125H", "16 GB", "1.46 kg", "57 Wh"], offers: [["Vijay Sales", "₹66,490", "Lowest"], ["Croma", "₹68,990", "This page"], ["Amazon.in", "₹69,990", "Same model"]] },
+      { id: "b", name: "ASUS Vivobook 16, i5-13420H, 16 GB, 512 GB", host: "amazon.in", price: "₹58,990", best: "Lowest ₹57,490 at Flipkart", score: "7.1", specs: ["i5-13420H", "16 GB", "512 GB", "1.88 kg"], offers: [["Flipkart", "₹57,490", "Lowest"], ["Amazon.in", "₹58,990", "This page"], ["Croma", "₹60,999", "Same model"]] },
+      { id: "c", name: "HP Victus 15, Ryzen 5 7535HS, RTX 2050", host: "flipkart.com", price: "₹62,490", best: "", score: "6.4", specs: ["Ryzen 5", "RTX 2050", "2.29 kg"], offers: [["Flipkart", "₹62,490", "This page"], ["Amazon.in", "₹63,990", "Same model"]] }
+    ];
+    const anyClosed = data.some((d) => !open[d.id]);
+    return {
+      c, dark: t === "dark", light: t !== "dark",
+      toggle: () => this.setState({ theme: t === "dark" ? "light" : "dark" }),
+      toggleMenu: () => {},
+      allLabel: anyClosed ? "Expand all" : "Collapse all",
+      toggleAll: () => { const n = {}; if (anyClosed) data.forEach((d) => { n[d.id] = true; }); this.setState({ open: n }); },
+      opts: data.map((d, i) => ({
+        ...d, rank: i + 1, open: !!open[d.id], hasBest: !!d.best,
+        rot: open[d.id] ? "rotate(180deg)" : "none",
+        border: open[d.id] ? c.acc : c.line,
+        rankBg: i === 0 ? c.acc : c.sunk, rankInk: i === 0 ? c.accInk : c.muted,
+        toggle: () => this.setState({ open: { ...open, [d.id]: !open[d.id] } }),
+        offers: d.offers.map(([store, price, tag]) => ({ store, price, tag, fw: tag === "Lowest" ? 600 : 400, col: tag === "Lowest" ? c.ver : c.ink, tagCol: tag === "Lowest" ? c.ver : c.faint }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

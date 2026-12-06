@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side panel redesign plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAF9F5}
+a{color:#A14F33}a:hover{color:#7E3C25}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</helmet>
+<div style="background:#FAF9F5;color:#1F1E1B;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.55;padding:56px max(5vw,20px) 80px">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+
+<header style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 560px;min-width:0">
+<h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:48px;line-height:1.08;letter-spacing:-0.02em">A calmer, warmer side panel</h1>
+<p style="margin:16px 0 0;font-size:17px;color:#5F5B53;max-width:62ch">Warm paper neutrals, one clay accent, a serif for the thing you're deciding and a clean sans for everything you click. Light, dark, or follow your system. Thin line icons, no emoji. The four screens on the right are clickable: use the sun and moon button in each header.</p>
+</div>
+<div style="flex:0 1 380px;background:#FFFFFF;border:1px solid #E5E1D6;border-radius:16px;padding:20px 22px">
+<p style="margin:0;font-weight:600">Nothing in the code changes until you say go.</p>
+<p style="margin:6px 0 0;color:#5F5B53;font-size:14px">Reply "approve", or tell me what to change. The redesign is styling and markup only; scoring, capture and the Gemini calls stay exactly as they are.</p>
+</div>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Colour: paper by day, charcoal by night</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px">
+<div style="background:#FAF9F5;border:1px solid #E5E1D6;border-radius:16px;padding:20px">
+<p style="margin:0 0 14px;font-weight:600">Light</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<sc-for list="{{light}}" as="s" hint-placeholder-count="10">
+<div style="display:flex;gap:10px;align-items:center">
+<div style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(0,0,0,.08);flex:none;background:{{s.hex}}"></div>
+<div style="min-width:0"><div style="font-size:14px;font-weight:500">{{s.name}}</div><div style="font-size:13px;color:#5F5B53;font-variant-numeric:tabular-nums">{{s.hex}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background:#262624;color:#F1EFE8;border-radius:16px;padding:20px">
+<p style="margin:0 0 14px;font-weight:600">Dark</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<sc-for list="{{dark}}" as="s" hint-placeholder-count="10">
+<div style="display:flex;gap:10px;align-items:center">
+<div style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.1);flex:none;background:{{s.hex}}"></div>
+<div style="min-width:0"><div style="font-size:14px;font-weight:500">{{s.name}}</div><div style="font-size:13px;color:#BDB8AC;font-variant-numeric:tabular-nums">{{s.hex}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<p style="margin:0;color:#5F5B53;font-size:14px;max-width:80ch">Every text colour passes 4.5:1 on its background in both themes. In dark mode the clay button uses near-black text, because white on clay is too faint to read. Theme choice is saved per browser: System (default), Light or Dark, from a quick toggle in the header and a three-way switch in Settings. No flash of the wrong theme on open: the saved choice is applied before the panel paints.</p>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Type: a serif for decisions, a sans for controls</h2>
+<div style="background:#FFFFFF;border:1px solid #E5E1D6;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
+<div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.15;letter-spacing:-0.015em">What are you deciding?</div><div style="font-size:13px;color:#5F5B53;margin-top:4px">Source Serif 4, 500. Screen titles, decision name, winner, prices. Open licence (OFL).</div></div>
+<div style="border-top:1px solid #E5E1D6;padding-top:14px"><div style="font-size:15px">Add the page I'm on · 16 GB RAM · 1.4 kg</div><div style="font-size:13px;color:#5F5B53;margin-top:4px">Inter 400/500/600. Buttons, labels, tables, body. Open licence (OFL).</div></div>
+<div style="border-top:1px solid #E5E1D6;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#5F5B53"><span>26 serif: screen hero</span><span>20 serif: decision title</span><span>15: body</span><span>13: labels and table</span><span>12: provenance tags only</span></div>
+</div>
+<p style="margin:0;color:#5F5B53;font-size:14px">Both fonts ship inside the extension as .woff2 files (about 120 KB together), since Chrome extensions can't load remote fonts. Prices and scores use tabular numbers so columns line up.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Icons: Lucide, thin line</h2>
+<div style="background:#FFFFFF;border:1px solid #E5E1D6;border-radius:16px;padding:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 8px;color:#1F1E1B">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path><path d="M12 7v6"></path><path d="M15 10H9"></path></svg><span style="font-size:13px;color:#5F5B53">Add page</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg><span style="font-size:13px;color:#5F5B53">Options</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg><span style="font-size:13px;color:#5F5B53">Compare</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7"></path><path d="M10 4H3"></path><path d="M21 12h-9"></path><path d="M8 12H3"></path><path d="M21 20h-5"></path><path d="M12 20H3"></path><path d="M14 2v4"></path><path d="M8 10v4"></path><path d="M16 18v4"></path></svg><span style="font-size:13px;color:#5F5B53">Priorities</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg><span style="font-size:13px;color:#5F5B53">Decide</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span style="font-size:13px;color:#5F5B53">Light</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span style="font-size:13px;color:#5F5B53">Dark</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9"></path><path d="M14 17H5"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg><span style="font-size:13px;color:#5F5B53">Settings</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg><span style="font-size:13px;color:#5F5B53">Edit</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg><span style="font-size:13px;color:#5F5B53">Remove</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span style="font-size:13px;color:#5F5B53">History</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg><span style="font-size:13px;color:#5F5B53">Start</span></div>
+</div>
+<p style="margin:0;color:#5F5B53;font-size:14px">Lucide is open source (ISC licence). I'll copy only the 20 or so icons used, as inline SVG, 1.6px stroke at 16 to 20px.</p>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Where each fact came from, at a glance</h2>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px 4px 8px;border-radius:999px;background:#E9F2EC;color:#2F7A45"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>From the page</span>
+<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px 4px 8px;border-radius:999px;background:#F7EEDC;color:#94650F"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle></svg>Inferred</span>
+<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px 4px 8px;border-radius:999px;background:#EEEAF7;color:#6A55A8"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path></svg>Read by AI</span>
+<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px 4px 8px;border-radius:999px;background:#E6EEF7;color:#2C5E99"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>Entered by you</span>
+</div>
+<p style="margin:0;color:#5F5B53;font-size:14px;max-width:80ch">The shouty uppercase VERIFIED / AI badges become small icons beside each value (icon only inside chips and tables, icon plus word in the legend). Shape and colour both differ, so they work for colour-blind readers. Hover or tap shows the source quote, as today.</p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Screen by screen</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+<sc-for list="{{screens}}" as="s" hint-placeholder-count="6">
+<div style="background:#FFFFFF;border:1px solid #E5E1D6;border-radius:16px;padding:20px 22px">
+<h3 style="margin:0 0 8px;font-size:16px;font-weight:600">{{s.name}}</h3>
+<ul style="margin:0;padding-left:18px;color:#3B3934;font-size:14px;display:flex;flex-direction:column;gap:5px">
+<sc-for list="{{s.items}}" as="it" hint-placeholder-count="4"><li>{{it}}</li></sc-for>
+</ul>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Small things that make it feel finished</h2>
+<ul style="margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{extras}}" as="e" hint-placeholder-count="8"><li>{{e}}</li></sc-for>
+</ul>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-0.01em">Two choices I made for you</h2>
+<div style="background:#F6E7E0;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;font-size:15px">
+<p style="margin:0"><b>Serif:</b> Source Serif 4. Newsreader is the softer, more bookish alternative if you want headings to feel closer to a magazine.</p>
+<p style="margin:0"><b>Primary buttons in clay</b>, used once per screen. The alternative is near-black buttons with clay kept only for the winner and highlights, which is quieter.</p>
+<p style="margin:0"><b>Not copied:</b> no Anthropic fonts, logo, spark mark or the Claude name. The look is inspired by it, built from open fonts and icons.</p>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (a) => a.map(([name, hex]) => ({ name, hex }));
+    return {
+      light: sw([["Paper (background)", "#FAF9F5"], ["Sunken", "#F2F0E8"], ["Card", "#FFFFFF"], ["Hairline", "#E5E1D6"], ["Ink", "#1F1E1B"], ["Muted text", "#5F5B53"], ["Clay (accent)", "#B85A3B"], ["Clay wash", "#F6E7E0"], ["From the page", "#2F7A45"], ["Read by AI", "#6A55A8"]]),
+      dark: sw([["Charcoal (background)", "#262624"], ["Sunken", "#1E1D1B"], ["Card", "#30302D"], ["Hairline", "#43413C"], ["Ink", "#F1EFE8"], ["Muted text", "#BDB8AC"], ["Clay (accent)", "#D97757"], ["Clay wash", "#3D2C24"], ["From the page", "#86C596"], ["Read by AI", "#B2A2E6"]]),
+      screens: [
+        { name: "Header and navigation", items: ["Decision name in serif, with a quiet line under it: 3 options, budget ₹70,000", "Icon buttons for theme and the menu instead of text buttons", "Tabs become a rounded segmented control with icons and an option count", "Header and tabs stay pinned while the content scrolls"] },
+        { name: "Home", items: ["Large serif question and a composer box, like a chat input", "Round clay start button inside the box; Add the page I'm on as a chip beside it", "AI status as one small line with a coloured dot", "Past decisions as a short list with dates, not a link"] },
+        { name: "Options", items: ["Store shown as a small lettered badge (A for Amazon, F for Flipkart)", "Price in serif, specs as soft chips with source icons", "Edit and remove as icon buttons that appear on hover or focus", "Add this page bar pinned to the bottom, with the Alt+Shift+D hint"] },
+        { name: "Compare", items: ["Sticky first column, zebra-free table with hairlines", "Best value per row gets a clay wash and a check", "Importance shown as small dots (●●●○○) under each row name", "Help me decide pinned at the bottom"] },
+        { name: "Priorities", items: ["Styled sliders with a clay track and five labelled steps", "Budget and OS as a compact card at the top", "Remove criterion as an icon, with undo in the toast"] },
+        { name: "Decide", items: ["A verdict card: winner name in large serif, score and one-line reason", "Ranked list with thin score bars", "Why, trade-offs and what would flip it as calm sections", "AI explanation in its own card, labelled as written by AI"] }
+      ],
+      extras: [
+        "Theme toggle in the header (sun, moon, or screen for system) plus a three-way choice in Settings",
+        "Gentle 150 ms fade when switching tabs; turned off for people who prefer reduced motion",
+        "Skeleton shimmer while a page is being read, instead of a spinner and a sentence",
+        "A newly added option slides in and briefly glows clay so you see where it went",
+        "Toasts with Undo after Remove and Close decision",
+        "Clear focus rings and 36 to 44 px click targets for keyboard and trackpad users",
+        "Empty states with one thin-line drawing and one sentence",
+        "Toolbar icon redrawn to match: a clay rounded square with a thin balance mark"
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

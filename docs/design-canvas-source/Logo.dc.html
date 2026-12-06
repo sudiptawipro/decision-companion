@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toolbar icon options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;box-sizing:border-box;padding:48px 56px;background:#FAF9F5;color:#1F1E1B;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:28px">
+<div>
+<h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-0.02em">Pick a toolbar icon</h1>
+<p style="margin:8px 0 0;color:#5F5B53;max-width:80ch">Three original marks in the panel's clay and cream. Each is shown large, at the four sizes Chrome uses, and at true 16 px in a light and a dark toolbar.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<div style="background:#FFFFFF;border:1px solid #E5E1D6;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:18px">
+<img src="{{o.src}}" alt="{{o.name}} icon" style="width:112px;height:112px;flex:none">
+<div style="min-width:0">
+<div style="font-size:13px;font-weight:600;color:#A14F33">{{o.tag}}</div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:500;line-height:1.15">{{o.name}}</div>
+</div>
+</div>
+<p style="margin:0;color:#3B3934;font-size:14px">{{o.idea}}</p>
+<div style="display:flex;align-items:flex-end;gap:16px;padding:12px 0;border-top:1px solid #E5E1D6;border-bottom:1px solid #E5E1D6">
+<img src="{{o.src}}" alt="" style="width:48px;height:48px">
+<img src="{{o.src}}" alt="" style="width:32px;height:32px">
+<img src="{{o.src}}" alt="" style="width:16px;height:16px">
+<span style="font-size:13px;color:#736F66;margin-left:auto">48 · 32 · 16 px</span>
+</div>
+<div style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;background:#F1F3F4">
+<div style="flex:1;height:26px;border-radius:13px;background:#FFFFFF"></div>
+<div style="width:16px;height:16px;border-radius:4px;background:#C4C7C5"></div>
+<img src="{{o.src}}" alt="" style="width:16px;height:16px">
+<div style="width:16px;height:16px;border-radius:50%;background:#C4C7C5"></div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;background:#35363A">
+<div style="flex:1;height:26px;border-radius:13px;background:#202124"></div>
+<div style="width:16px;height:16px;border-radius:4px;background:#5F6368"></div>
+<img src="{{o.src}}" alt="" style="width:16px;height:16px">
+<div style="width:16px;height:16px;border-radius:50%;background:#5F6368"></div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      opts: [
+        { src: "/_blob/d3cd79b9d53095f9d59b16815beecb0a", tag: "Recommended", name: "The pick", idea: "Two option cards, the front one ticked. Says compare, then choose. The tick stays readable even at 16 px." },
+        { src: "/_blob/8da591d10acd299ab5923274102dc7f1", tag: "Option B", name: "The fork", idea: "A path that splits, with the chosen branch solid and the other faded. Says making a choice." },
+        { src: "/_blob/894dcc6bf298928bcc71f642ee95cd25", tag: "Option C", name: "The ranking", idea: "Three bars with the winner standing tallest. Says weighing options by score. Plainer than the other two." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

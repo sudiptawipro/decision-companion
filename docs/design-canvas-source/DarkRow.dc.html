@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark theme screens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1760px;height:820px;display:flex;gap:80px;background:transparent">
+<dc-import name="Home" theme="dark" hint-size="380px,820px"></dc-import>
+<dc-import name="Options" theme="dark" hint-size="380px,820px"></dc-import>
+<dc-import name="Compare" theme="dark" hint-size="380px,820px"></dc-import>
+<dc-import name="Decide" theme="dark" hint-size="380px,820px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

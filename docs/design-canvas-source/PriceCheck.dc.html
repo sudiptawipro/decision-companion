@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Standalone price check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:380px;height:820px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;background:{{c.bg}};color:{{c.ink}}">
+<div style="display:flex;align-items:center;gap:2px;padding:12px 10px 10px 12px">
+<button onClick="{{toggleMenu}}" style="display:flex;align-items:center;gap:4px;min-width:0;flex:0 1 auto;border:0;background:transparent;padding:2px 6px;border-radius:10px;color:{{c.ink}}"><span style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">HEADStandalone price check</span><svg class="i" style="width:15px;height:15px;color:{{c.muted}}" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div style="flex:1"></div>
+<button aria-label="New decision" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.accText}}"><svg class="i" style="stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></button>
+<button aria-label="AI connected" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.muted}};position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path></svg><span style="position:absolute;right:5px;top:7px;width:8px;height:8px;border-radius:50%;background:{{c.ver}};box-shadow:0 0 0 2px {{c.bg}}"></span></button>
+<button onClick="{{toggle}}" aria-label="Switch theme" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.muted}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+<button aria-label="More" style="width:32px;height:32px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:{{c.muted}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+</div>
+<div style="flex:1;overflow-y:auto;padding:8px 12px 16px;display:flex;flex-direction:column;gap:12px">
+<a href="HomeChoice.dc.html" style="align-self:flex-start;font-size:13px;color:{{c.muted}};text-decoration:none">← Back</a>
+<div>
+<div style="font-size:13px;font-weight:600;color:{{c.accText}}">Price check · same product only</div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:22px;line-height:1.2;letter-spacing:-0.01em;margin-top:2px">Acer Aspire 7, i5-12450H, 16 GB, RTX 2050</div>
+<div style="font-size:13px;color:{{c.muted}};margin-top:4px">You're on amazon.in at ₹61,990</div>
+</div>
+<div style="border-radius:16px;padding:14px 16px;background:{{c.verSoft}};display:flex;align-items:center;gap:12px">
+<div style="flex:1;min-width:0">
+<div style="font-size:13px;font-weight:600;color:{{c.ver}}">Lowest price found</div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:28px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums">₹59,490</div>
+<div style="font-size:13px;color:{{c.muted}}">at Flipkart · ₹2,500 less than this page</div>
+</div>
+<button style="height:40px;padding:0 14px;border-radius:10px;border:0;font-weight:600;background:{{c.ver}};color:{{c.card}}">Open</button>
+</div>
+<div style="border-radius:14px;background:{{c.card}};border:1px solid {{c.line}}">
+<sc-for list="{{offers}}" as="f" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:{{f.bt}}">
+<span style="flex:1;min-width:0"><span style="display:block;font-weight:500">{{f.store}}</span><span style="display:block;font-size:12px;color:{{f.matchCol}}">{{f.match}}</span></span>
+<span style="font-weight:{{f.fw}};font-variant-numeric:tabular-nums;white-space:nowrap;color:{{f.col}}">{{f.price}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:12px;color:{{c.faint}}">Listed prices only, without bank or coupon offers. "Not confirmed" means the store shows a similar listing but the model number didn't match.</p>
+<div style="border-radius:14px;padding:12px 14px;border:1px dashed {{c.line}};display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px"><b>Want to weigh it against other laptops?</b> <span style="color:{{c.muted}}">That's a comparison. It keeps options side by side and ranks them by what matters to you.</span></div>
+<a href="OptionsCollapsed.dc.html" style="align-self:flex-start;height:36px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;font-weight:600;font-size:13px;text-decoration:none;background:{{c.accSoft}};color:{{c.accText}}">Add to College laptop under ₹70k</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":380,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: "#FAF9F5", sunk: "#F2F0E8", card: "#FFFFFF", line: "#E5E1D6", ink: "#1F1E1B", muted: "#5F5B53", faint: "#736F66", acc: "#B85A3B", accInk: "#FFFFFF", accSoft: "#F6E7E0", accText: "#A14F33", ver: "#2F7A45", verSoft: "#E6F1E9", inf: "#94650F", ai: "#6A55A8", you: "#2C5E99" },
+      dark: { bg: "#262624", sunk: "#1E1D1B", card: "#30302D", line: "#43413C", ink: "#F1EFE8", muted: "#BDB8AC", faint: "#9C978B", acc: "#D97757", accInk: "#1B1A18", accSoft: "#3D2C24", accText: "#E89474", ver: "#86C596", verSoft: "#25352A", inf: "#DDB061", ai: "#B2A2E6", you: "#8DB3E3" }
+    };
+    const t = (this.state && this.state.theme) || this.props.theme || "light";
+    const c = P[t];
+    const rows = [["Flipkart", "₹59,490", "Same model", "low"], ["Amazon.in", "₹61,990", "This page", ""], ["Croma", "₹62,999", "Same model, per Gemini", ""], ["Vijay Sales", "₹63,490", "Same model", ""], ["Reliance Digital", "₹58,999", "Similar, not confirmed (different model)", "maybe"]];
+    return {
+      c, dark: t === "dark", light: t !== "dark",
+      toggle: () => this.setState({ theme: t === "dark" ? "light" : "dark" }),
+      toggleMenu: () => {},
+      offers: rows.map(([store, price, match, k], i) => ({ store, price, match, bt: i ? "1px solid " + c.line : "0", fw: k === "low" ? 600 : 400, col: k === "low" ? c.ver : k === "maybe" ? c.faint : c.ink, matchCol: k === "maybe" ? c.inf : k === "low" ? c.ver : c.faint }))
+    };
+  }
+}
+</script>
+</body>
+</html>

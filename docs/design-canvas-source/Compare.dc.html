@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:380px;height:820px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;background:{{c.bg}};color:{{c.ink}}">
+<div style="display:flex;align-items:flex-start;gap:6px;padding:14px 10px 10px 16px">
+<div style="flex:1;min-width:0">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:20px;line-height:1.2;letter-spacing:-0.01em">College laptop under ₹70k</div>
+<div style="font-size:13px;margin-top:2px;color:{{c.muted}}">3 options · budget ₹70,000</div>
+</div>
+<button onClick="{{toggle}}" aria-label="Switch theme" style="width:36px;height:36px;border-radius:10px;border:0;display:grid;place-items:center;background:transparent;color:{{c.muted}}">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></sc-if>
+</button>
+<button aria-label="More" style="width:36px;height:36px;border-radius:10px;border:0;display:grid;place-items:center;background:transparent;color:{{c.muted}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+</div>
+<nav style="margin:0 12px 4px;padding:3px;border-radius:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:{{c.sunk}}">
+<a href="Options.dc.html" style="display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none;color:{{c.muted}}"><svg class="i" style="width:15px;height:15px" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>Options</a>
+<a href="Compare.dc.html" style="display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;background:{{c.card}};color:{{c.ink}};box-shadow:0 1px 2px rgba(0,0,0,.08)"><svg class="i" style="width:15px;height:15px" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>Compare</a>
+<a href="Options.dc.html" style="display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none;color:{{c.muted}}"><svg class="i" style="width:15px;height:15px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7"></path><path d="M10 4H3"></path><path d="M21 12h-9"></path><path d="M8 12H3"></path><path d="M21 20h-5"></path><path d="M12 20H3"></path><path d="M14 2v4"></path><path d="M8 10v4"></path><path d="M16 18v4"></path></svg>Priorities</a>
+<a href="Decide.dc.html" style="display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none;color:{{c.muted}}"><svg class="i" style="width:15px;height:15px" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Decide</a>
+</nav>
+
+<div style="flex:1;overflow-y:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-size:13px;color:{{c.muted}}">Your priorities, side by side. The shaded cell is the best on that row. No overall winner here; that's what Decide is for.</p>
+<div style="overflow-x:auto;border-radius:14px;background:{{c.card}};border:1px solid {{c.line}}">
+<table style="border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums">
+<thead><tr>
+<th style="text-align:left;padding:10px 8px 10px 12px;font-weight:500;width:96px;color:{{c.muted}};border-bottom:1px solid {{c.line}}">Option</th>
+<sc-for list="{{names}}" as="n" hint-placeholder-count="3"><th style="text-align:left;padding:10px 8px;font-weight:600;vertical-align:bottom;line-height:1.3;border-bottom:1px solid {{c.line}}">{{n.name}}<span style="display:block;font-weight:400;color:{{c.faint}}">{{n.host}}</span></th></sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr>
+<th style="text-align:left;padding:9px 8px 9px 12px;font-weight:500;vertical-align:top;border-bottom:1px solid {{c.line}}">{{r.label}}<span style="display:block;font-size:12px;letter-spacing:1px;color:{{c.acc}}">{{r.dots}}</span></th>
+<sc-for list="{{r.cells}}" as="x" hint-placeholder-count="3">
+<td style="padding:9px 8px;vertical-align:top;white-space:nowrap;border-bottom:1px solid {{c.line}};background:{{x.bg}};font-weight:{{x.fw}};color:{{x.col}}">{{x.v}}</td>
+</sc-for>
+</tr>
+</sc-for>
+<tr>
+<th style="text-align:left;padding:9px 8px 9px 12px;font-weight:500;vertical-align:top">Budget</th>
+<td style="padding:9px 8px;color:{{c.ver}}">Within</td><td style="padding:9px 8px;color:{{c.ver}}">Within</td><td style="padding:9px 8px;color:{{c.ver}}">Within</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:{{c.muted}}">
+<span style="display:inline-flex;align-items:center;gap:5px"><span style="color:{{c.ver}};display:inline-flex"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>From the page</span>
+<span style="display:inline-flex;align-items:center;gap:5px"><span style="color:{{c.inf}};display:inline-flex"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"></circle></svg></span>Inferred</span>
+<span style="display:inline-flex;align-items:center;gap:5px"><span style="color:{{c.ai}};display:inline-flex"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path></svg></span>Read by AI</span>
+<span style="display:inline-flex;align-items:center;gap:5px"><span style="color:{{c.you}};display:inline-flex"><svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span>You</span>
+</div>
+<p style="margin:0;font-size:13px;color:{{c.faint}}">Dots show how much each row matters to you. Change them under Priorities.</p>
+</div>
+
+<div style="padding:10px 12px 14px;border-top:1px solid {{c.line}};background:{{c.bg}}">
+<a href="Decide.dc.html" style="height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;text-decoration:none;background:{{c.acc}};color:{{c.accInk}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Help me decide</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":380,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: "#FAF9F5", sunk: "#F2F0E8", card: "#FFFFFF", line: "#E5E1D6", ink: "#1F1E1B", muted: "#5F5B53", faint: "#736F66", acc: "#B85A3B", accInk: "#FFFFFF", accSoft: "#F6E7E0", accText: "#A14F33", ver: "#2F7A45", inf: "#94650F", ai: "#6A55A8", you: "#2C5E99" },
+      dark: { bg: "#262624", sunk: "#1E1D1B", card: "#30302D", line: "#43413C", ink: "#F1EFE8", muted: "#BDB8AC", faint: "#9C978B", acc: "#D97757", accInk: "#1B1A18", accSoft: "#3D2C24", accText: "#E89474", ver: "#86C596", inf: "#DDB061", ai: "#B2A2E6", you: "#8DB3E3" }
+    };
+    const t = (this.state && this.state.theme) || this.props.theme || "light";
+    const c = P[t];
+    const dots = (w) => "●".repeat(w) + "○".repeat(5 - w);
+    const row = (label, w, vals, best) => ({ label, dots: dots(w), cells: vals.map((v, i) => ({ v: i === best ? v + " ✓" : v, bg: i === best ? c.accSoft : "transparent", fw: i === best ? 600 : 400, col: i === best ? c.accText : c.ink })) });
+    return {
+      c, dark: t === "dark", light: t !== "dark",
+      toggle: () => this.setState({ theme: t === "dark" ? "light" : "dark" }),
+      names: [{ name: "Vivobook 16", host: "amazon.in" }, { name: "Victus 15", host: "flipkart.com" }, { name: "Slim 5", host: "croma.com" }],
+      rows: [
+        row("Price", 4, ["₹58,990", "₹62,490", "₹68,990"], 0),
+        row("Speed", 4, ["i5-13420H", "Ryzen 5", "Ultra 5"], 2),
+        row("Weight", 3, ["1.88 kg", "2.29 kg", "1.46 kg"], 2),
+        row("Battery", 3, ["50 Wh", "52 Wh", "57 Wh"], 2),
+        row("Gaming", 2, ["Basic", "RTX 2050", "Basic"], 1),
+        row("Rating", 2, ["4.2", "4.1", "4.4"], 2)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
